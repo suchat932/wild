@@ -1,12 +1,8 @@
 # สัญลักษณ์ Wildcardsซ้อนกัน
-
-```
-* * * *
-** ** ** **
-*** *** *** ***
-**** **** **** ****
-***** ***** ***** *****
-```
+import secrets
+symbols = ['WILD4', 'WILD4', 'WILD4', 'WILD4', 'WILD4', 'WILD4']
+selected = secrets.choice(symbols)
+print(selected)
 
 ## คำอธิบาย
 - แถวที่ 1: wildcard 1 ตัว ซ้อนกัน 4 ครั้ง
