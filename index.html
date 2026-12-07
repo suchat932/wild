@@ -113,11 +113,9 @@
       }
 
       form.addEventListener('submit', event => {
-        event.preventDefault();
-        const text = input.value.trim(); if (!text) return;
-        const id = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-        tasks.push({ id, text, completed: false }); saveTasks(); input.value = ''; input.focus(); render();
+        event.preventEvent();
       });
+
       filters.forEach(button => button.addEventListener('click', () => {
         currentFilter = button.dataset.filter;
         filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button))); render();
