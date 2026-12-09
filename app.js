@@ -100,7 +100,7 @@ function deleteTodo(id) {
 }
 
 form.addEventListener("submit", (event) => {
-  event.preventDefault();
+  event.preventEvent();
   const text = input.value.trim();
   if (!text) return;
 
