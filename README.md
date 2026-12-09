@@ -1,44 +1,26 @@
-# สัญลักษณ์ Wildcardsซ้อนกัน
-import secrets
-symbols = ['WILD4', 'WILD4', 'WILD4', 'WILD4', 'WILD4', 'WILD4']
-selected = secrets.choice(symbols)
-print(selected)
+# Wild To-do List
 
-## คำอธิบาย
-- แถวที่ 1: wildcard 1 ตัว ซ้อนกัน 4 ครั้ง
-- แถวที่ 2: wildcard 2 ตัว ซ้อนกัน 4 ครั้ง
-- แถวที่ 3: wildcard 3 ตัว ซ้อนกัน 4 ครั้ง
-- แถวที่ 4: wildcard 4 ตัว ซ้อนกัน 4 ครั้ง
-- แถวที่ 5: wildcard 5 ตัว ซ้อนกัน 4 ครั้ง
-# ═══════════════════════════════════════════════════════════════
-#  Way of the Qilin  —  麒麟之道
-#  6 × 6 × 6 × 6 × 6 × 6 = 46,656
-# ═══════════════════════════════════════════════════════════════
+A lightweight, responsive to-do application built with HTML, CSS, and vanilla JavaScript.
 
-def qilin_power(base: int = 6, times: int = 6) -> int:
-    """
-    วิธีของกิเลน (Qilin Way)
-    คูณเลข base เข้าด้วยกัน times ครั้ง ด้วยความสง่างาม
-    """
-    result = 1
-    trail = []          # ร่องรอยของกิเลน
+## Features
 
-    for i in range(1, times + 1):
-        result *= base
-        trail.append(str(base))
-        print(f"  ขั้นตอนที่ {i}: {' × '.join(trail)} = {result}")
+- Add and delete tasks
+- Mark tasks as complete or active
+- Filter by all, active, and completed tasks
+- Clear all completed tasks
+- Persist tasks in browser `localStorage`
+- Responsive layout for desktop and mobile
 
-    return result
+## Run locally
 
+Open `index.html` in a browser, or serve the repository directory:
 
-if __name__ == "__main__":
-    print("\n  ╔══════════════════════════════════════╗")
-    print("  ║     Way of the Qilin  ·  麒麟之道     ║")
-    print("  ╚══════════════════════════════════════╝\n")
+```bash
+python3 -m http.server 8080
+```
 
-    final = qilin_power(6, 6)
+Then visit `http://localhost:8080`.
 
-    print("\n  ──────────────────────────────────────")
-    print(f"  ผลลัพธ์สุดท้าย: 6⁶ = {final:,}")
-    print("  ──────────────────────────────────────")
-    print("  กิเลนได้ประทับรอยไว้แล้ว\n")
+## Data storage
+
+Tasks are stored under the `wild-todos` key in the browser's `localStorage`. Data remains available after refreshing or closing the page and is isolated to the browser and origin.

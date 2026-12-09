@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6c63ff">
+  <title>My Tasks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">My workspace</p>
+        <h1>To-do List</h1>
+      </div>
+      <div class="task-count" id="taskCount" aria-live="polite">0 tasks</div>
+    </header>
+
+    <form class="todo-form" id="todoForm" autocomplete="off">
+      <label class="sr-only" for="todoInput">Add a task</label>
+      <input id="todoInput" type="text" maxlength="120" placeholder="What needs to be done?" required>
+      <button type="submit" class="add-button">Add task</button>
+    </form>
+
+    <nav class="filters" aria-label="Task filters">
+      <button class="filter active" type="button" data-filter="all">All</button>
+      <button class="filter" type="button" data-filter="active">Active</button>
+      <button class="filter" type="button" data-filter="completed">Completed</button>
+    </nav>
+
+    <ul class="todo-list" id="todoList"></ul>
+
+    <footer class="app-footer">
+      <span id="itemsLeft">0 items left</span>
+      <button id="clearCompleted" type="button">Clear completed</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
